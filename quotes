@@ -1,0 +1,189 @@
+import streamlit as st
+import random
+
+# =============================
+# Quotes Database (fully expanded with 20+ quotes each)
+# =============================
+quotes_db = {
+    "William Shakespeare": {
+        "Hamlet": [
+            ("To be, or not to be: that is the question.", "Shows Hamlet’s doubt and fear of death."),
+            ("This above all: to thine own self be true.", "Polonius advises integrity and honesty."),
+            ("Frailty, thy name is woman!", "Hamlet criticises his mother’s weakness after remarrying."),
+            ("Something is rotten in the state of Denmark.", "Marcellus foreshadows corruption in the kingdom."),
+            ("There is nothing either good or bad, but thinking makes it so.", "Explores perspective shaping reality."),
+            ("The lady doth protest too much, methinks.", "Gertrude comments on overacting, symbolising falsehood."),
+            ("Brevity is the soul of wit.", "Polonius ironically praises conciseness while being long-winded."),
+            ("O, that this too too solid flesh would melt.", "Hamlet laments life and longs for escape."),
+            ("Give me that man that is not passion’s slave.", "Hamlet values rational self-control."),
+            ("Though this be madness, yet there is method in’t.", "Polonius sees sense in Hamlet’s madness."),
+            ("Neither a borrower nor a lender be.", "Advice about money and caution in relationships."),
+            ("What a piece of work is man!", "Hamlet marvels at human potential but despairs of mankind."),
+            ("The play’s the thing wherein I’ll catch the conscience of the king.", "Hamlet plots to test Claudius’ guilt."),
+            ("I must be cruel only to be kind.", "Hamlet justifies his harshness as ultimately helpful."),
+            ("There are more things in heaven and earth, Horatio, than are dreamt of in your philosophy.", "Hamlet reflects on mystery beyond reason."),
+            ("O, my offence is rank, it smells to heaven.", "Claudius admits guilt for murder."),
+            ("Now cracks a noble heart. Good night, sweet prince.", "Horatio mourns Hamlet’s death."),
+            ("Doubt thou the stars are fire... but never doubt I love.", "Hamlet declares love to Ophelia."),
+            ("Conscience does make cowards of us all.", "Hamlet reflects on fear stopping action."),
+            ("O, wretched state! O, bosom black as death!", "Hamlet curses his inner torment."),
+        ],
+        "Macbeth": [
+            ("Out, out brief candle! Life's but a walking shadow...", "Macbeth reflects on life’s meaninglessness."),
+            ("Is this a dagger which I see before me?", "Macbeth hallucinates, showing ambition and guilt."),
+            ("Fair is foul, and foul is fair.", "The witches blur moral boundaries."),
+            ("Look like the innocent flower, but be the serpent under’t.", "Lady Macbeth urges deceit."),
+            ("When shall we three meet again, in thunder, lightning, or in rain?", "Sets ominous supernatural tone."),
+            ("Out, damned spot!", "Lady Macbeth’s guilt drives her to madness."),
+            ("Screw your courage to the sticking-place.", "Lady Macbeth urges determination."),
+            ("What’s done cannot be undone.", "Lady Macbeth accepts consequences of their crime."),
+            ("I am in blood stepped in so far.", "Macbeth admits he cannot turn back."),
+            ("Vaulting ambition, which o’erleaps itself.", "Macbeth recognises ambition as his flaw."),
+            ("All hail, Macbeth, that shalt be king hereafter!", "Witches tempt Macbeth with prophecy."),
+            ("By the pricking of my thumbs, something wicked this way comes.", "Witch senses Macbeth’s arrival."),
+            ("Unsex me here.", "Lady Macbeth rejects femininity for cruelty."),
+            ("O, full of scorpions is my mind.", "Macbeth’s mind tormented by fear and ambition."),
+            ("Double, double toil and trouble; fire burn and cauldron bubble.", "Witches chant of chaos."),
+            ("Tomorrow, and tomorrow, and tomorrow...", "Macbeth despairs over life’s futility."),
+            ("I bear a charmed life.", "Macbeth believes he is invincible."),
+            ("Yet who would have thought the old man to have had so much blood in him?", "Lady Macbeth’s guilt overwhelms her."),
+            ("False face must hide what the false heart doth know.", "Macbeth resolves to disguise treachery."),
+            ("What’s done is done.", "Lady Macbeth dismisses regret."),
+        ]
+    },
+    "Charles Dickens": {
+        "A Tale of Two Cities": [
+            ("It was the best of times, it was the worst of times...", "Opening line shows duality of the age."),
+            ("A wonderful fact to reflect upon...", "Highlights human individuality."),
+            ("Recalled to life.", "Dr Manette’s recovery symbolises resurrection."),
+            ("I see a beautiful city and a brilliant people rising from this abyss.", "Carton’s sacrifice brings hope."),
+            ("It is a far, far better thing that I do, than I have ever done.", "Carton redeems himself with sacrifice."),
+            ("Liberty, equality, fraternity, or death.", "Revolutionary slogan embodies violence."),
+            ("Vengeance and retribution require a long time.", "Foreshadows Madame Defarge’s vengeance."),
+            ("There is prodigious strength in sorrow and despair.", "Shows resilience of characters in hardship."),
+            ("Crush humanity out of shape once more...", "Cycle of oppression breeds revolution."),
+            ("Nothing that we do, is done in vain.", "Theme of redemption and sacrifice."),
+            ("Sydney Carton looked at her...", "Symbolises hope and transformation."),
+            ("I am the resurrection and the life.", "Biblical imagery of renewal."),
+            ("You have been the last dream of my soul.", "Carton’s love confession to Lucie."),
+            ("Crush out the struggling shapes of humanity.", "Depicts cruelty of the revolution."),
+            ("Every human creature is constituted to be that profound secret.", "Mystery of human existence."),
+            ("Vengeance and retribution will be exacted.", "Warning of inevitable justice."),
+            ("The footsteps were incessant...", "Revolution gathers momentum."),
+            ("Liberty and death were inseparable...", "Revolution brings terror."),
+            ("Sydney Carton’s last thoughts are of peace.", "Martyrdom gives him dignity."),
+            ("Love and sacrifice are intertwined in human destiny.", "Carton redeems his wasted life."),
+        ],
+        "Great Expectations": [
+            ("I loved her against reason...", "Pip’s irrational love for Estella."),
+            ("Ask no questions, and you’ll be told no lies.", "Reflects deceit and secrecy."),
+            ("We need never be ashamed of our tears.", "Shows compassion and vulnerability."),
+            ("He calls the knaves Jacks, this boy!", "Estella mocks Pip’s lower-class manners."),
+            ("I am what you have made me.", "Miss Havisham’s bitterness defines her."),
+            ("The broken heart... you just keep living.", "Pain of betrayal and resilience."),
+            ("Biddy comforts Pip.", "Shows kindness against Pip’s pride."),
+            ("The suffering had been stronger than all teaching.", "Pip learns through hardship."),
+            ("I want to be a gentleman.", "Pip’s desire for social mobility."),
+            ("We are not free to follow our own devices.", "Explores class constraints."),
+            ("She was dressed in rich materials...", "Miss Havisham frozen in time."),
+            ("I saw the bride within the bridal dress had withered.", "Decay symbolises her wasted life."),
+            ("The day came round with the same blank pace.", "Monotony of Pip’s expectations."),
+            ("Pause you who read this...", "Dickens addresses readers directly."),
+            ("The agony was strong upon me.", "Pip suffers emotional turmoil."),
+            ("I want to be a gentleman on her account.", "Pip’s motivation is Estella."),
+            ("That was a memorable day to me.", "Turning point in Pip’s life."),
+            ("All the truth of my position came flashing on me.", "Pip realises his naivety."),
+            ("Estella, dearest Estella...", "Pip appeals to Estella’s humanity."),
+            ("My heart was a prisoner.", "Symbolises Pip’s captivity in love and class."),
+        ]
+    },
+    "J. B. Priestley": {
+        "An Inspector Calls": [
+            ("We don't live alone. We are members of one body.", "Social responsibility theme."),
+            ("Public men, Mr Birling...", "Critique of class privilege."),
+            ("The girl’s still dead, isn’t she?", "Emphasises consequences of actions."),
+            ("We are responsible for each other.", "Collective responsibility."),
+            ("Look Inspector, I’d give thousands.", "Birling’s wealth cannot erase guilt."),
+            ("We are respectable citizens, not criminals.", "Defensiveness of the Birlings."),
+            ("I was in that state when a chap easily turns nasty.", "Eric admits guilt."),
+            ("I’m rather more upset by this business...", "Sheila’s conscience emerges."),
+            ("Girls of that class—", "Mrs Birling’s prejudice exposed."),
+            ("I did nothing I’m ashamed of.", "Mrs Birling denies responsibility."),
+            ("You used the power you had to punish the girl.", "Inspector accuses abuse of power."),
+            ("You can’t even say I’m sorry.", "Lack of remorse condemned."),
+            ("There are millions and millions of Eva Smiths.", "Message of universal responsibility."),
+            ("Each of you helped to kill her.", "Inspector’s direct accusation."),
+            ("You’re not the kind of father a chap could go to.", "Eric criticises Birling."),
+            ("You seem to have made a great impression on this child.", "Birling dismisses Sheila."),
+            ("She was here alone, friendless...", "Inspector highlights Eva’s plight."),
+            ("They will be taught it in fire and blood and anguish.", "Warning of future wars."),
+            ("You have no power to make me change my mind.", "Mrs Birling resists Inspector."),
+            ("The famous younger generation...", "Birling mocks but is undermined."),
+        ]
+    },
+    "Motivational / Power Authors": {
+        "Think and Grow Rich (Napoleon Hill)": [
+            ("Whatever the mind can conceive and believe, it can achieve.", "Belief drives achievement."),
+            ("A quitter never wins and a winner never quits.", "Persistence is key to success."),
+            ("Strength and growth come only through struggle.", "Struggle builds resilience."),
+            ("Set your mind on a definite goal.", "Power of focused goals."),
+            ("Every adversity carries with it the seed of benefit.", "Adversity brings hidden opportunities."),
+            ("Great achievement is born of sacrifice.", "Sacrifice is essential."),
+            ("A goal is a dream with a deadline.", "Defines practical ambition."),
+            ("Fear is just a state of mind.", "Encourages overcoming fear."),
+            ("Success comes to those who are success-conscious.", "Mindset shapes reality."),
+            ("You are the master of your destiny.", "Self-determination theme."),
+            ("Desire backed by faith knows no impossible.", "Faith in desire is vital."),
+            ("Riches begin with a state of mind.", "Wealth starts mentally."),
+            ("Action is the real measure of intelligence.", "Value of execution."),
+            ("Procrastination is the bad habit...", "Warns against delay."),
+            ("Weak desires bring weak results.", "Strong will creates success."),
+            ("Imagination is the most powerful force.", "Celebrates creativity."),
+            ("Persistence strengthens character.", "Persistence is like carbon to steel."),
+            ("All earned riches begin in an idea.", "Ideas are the foundation."),
+            ("Success requires no explanations. Failure permits no alibis.", "Own outcomes without excuses."),
+            ("Knowledge is only potential power.", "Applied knowledge matters."),
+        ],
+        "The 48 Laws of Power (Robert Greene)": [
+            ("Never outshine the master.", "Don’t overshadow superiors."),
+            ("Never put too much trust in friends.", "Be wary of betrayal."),
+            ("Conceal your intentions.", "Keep plans secret."),
+            ("Always say less than necessary.", "Silence creates power."),
+            ("So much depends on reputation.", "Guard reputation carefully."),
+            ("Court attention at all costs.", "Visibility equals influence."),
+            ("Get others to do the work, but take the credit.", "Leverage others’ efforts."),
+            ("Make people come to you.", "Draw others in on your terms."),
+            ("Win through actions, not arguments.", "Show power, don’t debate."),
+            ("Infection: avoid the unhappy and unlucky.", "Stay away from negativity."),
+            ("Learn to keep people dependent on you.", "Dependency ensures control."),
+            ("Use selective honesty.", "Honesty as manipulation."),
+            ("Crush your enemy totally.", "Leave no rival standing."),
+            ("Pose as a friend, work as a spy.", "Gain info through disguise."),
+            ("Crush the spirit with fear.", "Fear maintains control."),
+            ("Preach the need for change, but never reform too much.", "Balance stability with progress."),
+            ("Never appear too perfect.", "Flaws make you approachable."),
+            ("Despise the free lunch.", "Value costs over gifts."),
+            ("Use absence to increase respect.", "Scarcity breeds value."),
+            ("Keep others in suspended terror.", "Unpredictability is power."),
+        ]
+    }
+}
+
+# =============================
+# Streamlit App
+# =============================
+st.title("📚 Quote of the Day — Literature & Motivation")
+st.write("Choose an author and a book to get a random annotated quote for revision.")
+
+# Author selection
+author = st.selectbox("Select an Author:", list(quotes_db.keys()))
+
+# Book selection
+book = st.selectbox("Select a Book:", list(quotes_db[author].keys()))
+
+# Button to show a random quote
+if st.button("Get Quote of the Day ✨"):
+    quote, annotation = random.choice(quotes_db[author][book])
+    st.subheader("✨ Quote of the Day")
+    st.markdown(f"> **{quote}**")
+    st.write(f"📝 *{annotation}*")
